@@ -3,11 +3,7 @@
 # PID Control Architecture
 ### Arquitectura universal PID de 2 grados de libertad con anti-windup
 
-[![Dossier](https://img.shields.io/badge/Dossier-26_paginas-005596?style=for-the-badge)](main.pdf)
-[![LaTeX](https://img.shields.io/badge/LaTeX-TikZ-479A5F?style=for-the-badge&logo=latex)](figures/tikz/master_pid_architecture.tex)
-[![Python](https://img.shields.io/badge/Validacion-Python-3776AB?style=for-the-badge&logo=python)](simulations/python/)
-[![MATLAB](https://img.shields.io/badge/Validacion-MATLAB-E1672A?style=for-the-badge)](simulations/matlab/)
-[![Estado](https://img.shields.io/badge/Revision-final_pendiente-64748B?style=for-the-badge)](PLAN.md)
+![Dossier: 26 páginas; LaTeX: TikZ; Modelos: Python; Modelos: MATLAB; Revisión: Pendiente](docs/visual/project-badges.svg)
 
 **De la formulación continua y discreta al control de plantas con saturación, perturbaciones y ruido de medición.**
 
