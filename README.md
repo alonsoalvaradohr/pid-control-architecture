@@ -1,10 +1,14 @@
-# Proyecto 05: Diagrama y Arquitectura de Control PID
+# PID Control Architecture
 
-**Dominio:** Ingeniería de Control  
-**Estado:** GATES 0–3 COMPLETADOS / GATE 4 EN RE-AUDITORÍA Y APROBACIÓN HITL (`TATTO-05`)  
-**Gobernanza Raíz:** [../README.md](../README.md) | [../GOAL.md](../GOAL.md) | [../AGENTS.md](../AGENTS.md) | [../PLAN.md](../PLAN.md)
+**Control PID 2-DOF · diseño y validación computacional**
 
----
+**Estado:** Dossier publicado; Gate 4 en revisión y aprobación humana pendiente. · `TATTO-05`
+
+[Atlas de ingeniería visual](https://github.com/alonsoalvaradohr/engineering-visual-atlas) · [Objetivo](GOAL.md) · [Plan](PLAN.md)
+
+![Comparativa de validación PID](figures/validation_pid_benchmarks.png)
+
+[Dossier PDF](main.pdf) · [Arquitectura vectorial PID](figures/tikz/master_pid_architecture.pdf) · [Fuente del dossier](main.tex)
 
 ## 1. Alcance
 
@@ -32,3 +36,11 @@ Dossier técnico completo, autocontenido y verificable sobre la arquitectura uni
 ├── simulations/       # Gemelos digitales verificables (matlab/, python/)
 └── attachments/       # Directorio reservado para entregables consolidados
 ```
+
+## Reproducción
+
+Compilar `main.tex` desde la raíz con LuaLaTeX y ejecutar los modelos independientes en `simulations/python/` y `simulations/matlab/` conforme al plan. La aceptación final exige regenerar y comparar resultados y adjuntos del dossier; un PDF publicado no es certificación.
+
+---
+
+**Licencia:** [licencia publicada del Atlas (CERN-OHL-S-2.0)](https://github.com/alonsoalvaradohr/engineering-visual-atlas/blob/main/LICENSE). Este repositorio independiente no incorpora actualmente un archivo `LICENSE` propio; el enlace no amplía por sí mismo los permisos de reutilización.
