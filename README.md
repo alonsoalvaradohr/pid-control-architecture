@@ -1,14 +1,74 @@
+<div align="center">
+
 # PID Control Architecture
+### Arquitectura universal PID de 2 grados de libertad con anti-windup
 
-**Control PID 2-DOF · diseño y validación computacional**
+[![Dossier](https://img.shields.io/badge/Dossier-26_paginas-005596?style=for-the-badge)](main.pdf)
+[![LaTeX](https://img.shields.io/badge/LaTeX-TikZ-479A5F?style=for-the-badge&logo=latex)](figures/tikz/master_pid_architecture.tex)
+[![Python](https://img.shields.io/badge/Validacion-Python-3776AB?style=for-the-badge&logo=python)](simulations/python/)
+[![MATLAB](https://img.shields.io/badge/Validacion-MATLAB-E1672A?style=for-the-badge)](simulations/matlab/)
+[![Estado](https://img.shields.io/badge/Revision-final_pendiente-64748B?style=for-the-badge)](PLAN.md)
 
-**Estado:** Dossier publicado; Gate 4 en revisión y aprobación humana pendiente. · `TATTO-05`
+**De la formulación continua y discreta al control de plantas con saturación, perturbaciones y ruido de medición.**
 
-[Atlas de ingeniería visual](https://github.com/alonsoalvaradohr/engineering-visual-atlas) · [Objetivo](GOAL.md) · [Plan](PLAN.md)
+[Atlas de ingeniería](https://github.com/alonsoalvaradohr/engineering-visual-atlas) · [Objetivo](GOAL.md) · [Plan](PLAN.md) · [Dossier completo](main.pdf)
 
-![Comparativa de validación PID](figures/validation_pid_benchmarks.png)
+</div>
 
-[Dossier PDF](main.pdf) · [Arquitectura vectorial PID](figures/tikz/master_pid_architecture.pdf) · [Fuente del dossier](main.tex)
+---
+
+## Vista previa del esquema maestro
+
+<div align="center">
+
+[![Arquitectura universal PID 2-DOF con filtro causal, anti-windup, saturación y planta genérica: Figura 3.1 original](docs/visual/main-p19-figure-3-1.png)](main.pdf#page=19)
+
+*Figura 3.1, página 19 de 26 del dossier compilado original.*
+
+[PDF vectorial](figures/tikz/master_pid_architecture.pdf) · [Fuente TikZ](figures/tikz/master_pid_architecture.tex)
+
+</div>
+
+## Arquitectura funcional
+
+El esquema maestro integra consigna, ponderación de referencia, acción proporcional, integral y derivativa filtrada, saturación del actuador, planta, sensor y realimentación de anti-windup. El diagrama siguiente es únicamente un mapa de navegación conceptual; las ecuaciones exactas y las convenciones de signo están en la Figura 3.1.
+
+~~~mermaid
+flowchart LR
+    R["Consigna"] --> PID["PID 2-DOF: P, I, D filtrada"]
+    PID --> S["Saturación del actuador"]
+    S --> P["Planta"]
+    P --> M["Sensor + ruido"]
+    M --> PID
+    S --> AW["Anti-windup: diferencia entre entrada y salida de saturación"]
+    PID --> AW
+    AW --> PID
+    classDef c fill:#1e293b,stroke:#3b82f6,color:#f8fafc
+    classDef p fill:#0f172a,stroke:#10b981,color:#f8fafc
+    classDef a fill:#312e81,stroke:#a855f7,color:#f8fafc
+    class PID c
+    class S,P,M p
+    class AW a
+~~~
+
+---
+
+## Validación computacional documentada
+
+<div align="center">
+
+[![Figura 4.1 original: ensayos del controlador PID 2-DOF sobre cuatro plantas](figures/validation_pid_benchmarks.png)](main.pdf#page=21)
+
+*Figura 4.1, página 21 de 26: evidencia gráfica publicada del dossier.*
+
+</div>
+
+| Motor | Fuente | Métricas publicadas |
+| :--- | :--- | :--- |
+| Python | [Simulación](simulations/python/validate_pid_agnostic.py) | [JSON](simulations/python/results_metrics.json) |
+| MATLAB | [Simulación](simulations/matlab/validate_pid_agnostic.m) | [JSON](simulations/matlab/results_metrics_matlab.json) |
+
+No se ejecutaron simulaciones nuevas ni se modificaron los resultados técnicos para esta portada.
 
 ## 1. Alcance
 
@@ -24,7 +84,7 @@ Dossier técnico completo, autocontenido y verificable sobre la arquitectura uni
 ## 3. Estructura del Proyecto
 
 ```text
-05_diagrama_control_pid/
+pid-control-architecture/
 ├── README.md          # Esta ficha del proyecto
 ├── GOAL.md            # Meta, criterios verificables y restricciones
 ├── PLAN.md            # Plan táctico de capítulos y Phase Gates
@@ -41,6 +101,26 @@ Dossier técnico completo, autocontenido y verificable sobre la arquitectura uni
 
 Compilar `main.tex` desde la raíz con LuaLaTeX y ejecutar los modelos independientes en `simulations/python/` y `simulations/matlab/` conforme al plan. La aceptación final exige regenerar y comparar resultados y adjuntos del dossier; un PDF publicado no es certificación.
 
+
+## Estado y continuidad
+
+- [x] Dossier compilado y publicado (26 páginas).
+- [x] Arquitectura y gráfica de validación originales visibles en la portada.
+- [ ] Gate 4 y aprobación humana final pendientes.
+
+<details>
+<summary>Procedencia del esquema maestro</summary>
+
+Rasterización de la página física 19 de main.pdf, a 180 dpi. SHA-256 del PDF original: 83100b63e34d00e4335ffe8854eedf478c33dadbd78d8bbae8b89e72412ee9b5. La Figura 4.1 usa el PNG original de validación del repositorio. No se modificaron ecuaciones, simulaciones, fuentes ni PDF.
+
+</details>
+
 ---
 
-**Licencia:** [licencia publicada del Atlas (CERN-OHL-S-2.0)](https://github.com/alonsoalvaradohr/engineering-visual-atlas/blob/main/LICENSE). Este repositorio independiente no incorpora actualmente un archivo `LICENSE` propio; el enlace no amplía por sí mismo los permisos de reutilización.
+## Licencia y citación
+
+[Licencia CERN-OHL-S-2.0 del proyecto de referencia original](https://github.com/alonsoalvaradohr/linear-regulated-power-supply/blob/v1.0.0/LICENSE). Este repositorio independiente no incorpora actualmente un archivo LICENSE propio; el enlace no amplía por sí mismo los permisos de reutilización.
+
+<div align="center">
+<sub>Alonso Alvarado Hernández · Ingeniería, documentación y reproducibilidad.</sub>
+</div>
